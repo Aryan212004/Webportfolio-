@@ -1,0 +1,97 @@
+/* ---------- shared ---------- */
+.tpl { --accent: #c8f542; box-sizing: border-box; width: 100%; text-align: left; line-height: 1.6; }
+.tpl *, .tpl *::before, .tpl *::after { box-sizing: border-box; }
+.tpl h1, .tpl h2, .tpl h3, .tpl h4, .tpl p, .tpl ul { margin: 0; padding: 0; }
+.tpl a { color: inherit; text-decoration: none; }
+.tpl ul { list-style: none; }
+.tpl nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: .85rem; }
+.tpl nav a { cursor: pointer; }
+.t-skills { display: flex; flex-wrap: wrap; gap: 8px; }
+.t-list { display: grid; gap: 22px; }
+.t-item { display: grid; gap: 4px; }
+.t-item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.t-item h4 { font-size: 1.05rem; }
+.t-sub { opacity: .75; font-size: .95rem; }
+.t-meta { font-size: .82rem; opacity: .6; }
+.t-body { opacity: .88; white-space: pre-line; }
+.t-link { font-size: .85rem; text-decoration: underline !important; text-underline-offset: 3px; }
+.t-socials { display: flex; flex-wrap: wrap; gap: 10px; }
+.t-contact { display: grid; gap: 8px; justify-items: start; }
+.t-avatar { width: 96px; height: 96px; object-fit: cover; display: grid; place-items: center; font-weight: 700; font-size: 1.8rem; background: var(--accent); color: #111; border-radius: 50%; }
+
+/* ---------- Developer Dark ---------- */
+.tpl-dd { background: #09090a; color: #e8e8e6; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; padding: 0 clamp(20px, 6vw, 80px) 40px; }
+.dd-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 22px 0; border-bottom: 1px solid #1f1f22; }
+.dd-nav b { color: var(--accent); }
+.dd-nav nav a { opacity: .65; }
+.dd-nav nav a:hover { opacity: 1; color: var(--accent); }
+.dd-hero { padding: 64px 0 52px; display: grid; gap: 14px; max-width: 720px; justify-items: start; }
+.tpl-dd .t-avatar { width: 84px; height: 84px; border-radius: 14px; }
+.dd-prompt { color: var(--accent); font-size: .9rem; }
+.dd-hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; letter-spacing: -.02em; }
+.dd-hero h2 { font-weight: 400; color: #9a9aa0; font-size: 1.15rem; }
+.dd-sum { max-width: 56ch; opacity: .85; }
+.dd-section { padding: 36px 0; border-top: 1px solid #1f1f22; }
+.dd-section h3 { color: var(--accent); font-size: .85rem; font-weight: 500; margin-bottom: 20px; }
+.tpl-dd .t-skills li { border: 1px solid #2a2a2e; background: #111113; border-radius: 6px; padding: 4px 10px; font-size: .82rem; }
+.tpl-dd .t-item { border: 1px solid #1f1f22; background: #0f0f11; border-radius: 12px; padding: 18px; }
+.tpl-dd .t-socials a { border: 1px solid #2a2a2e; padding: 6px 12px; border-radius: 8px; font-size: .82rem; }
+.tpl-dd .t-socials a:hover, .tpl-dd .t-link:hover { border-color: var(--accent); color: var(--accent); }
+.dd-foot { padding-top: 28px; border-top: 1px solid #1f1f22; font-size: .8rem; opacity: .5; }
+
+/* ---------- Clean Minimal ---------- */
+.tpl-cm { background: #fbfaf7; color: #1c1c1a; font-family: Georgia, 'Times New Roman', serif; line-height: 1.7; }
+.cm-wrap { max-width: 740px; margin: 0 auto; padding: 72px 24px 56px; }
+.cm-hero { padding-bottom: 40px; border-bottom: 1px solid #e4e1d9; display: grid; gap: 6px; justify-items: start; }
+.tpl-cm .t-avatar { width: 72px; height: 72px; margin-bottom: 14px; }
+.cm-hero h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
+.cm-hero h2 { font-weight: 400; font-style: italic; color: #6b685f; font-size: 1.1rem; }
+.cm-hero p { margin-top: 14px; color: #3a3935; max-width: 54ch; }
+.tpl-cm .t-socials { margin-top: 16px; font-family: system-ui, sans-serif; font-size: .85rem; }
+.tpl-cm .t-socials a { border-bottom: 2px solid var(--accent); }
+.cm-sec { padding: 34px 0; border-bottom: 1px solid #e4e1d9; display: grid; grid-template-columns: 150px 1fr; gap: 24px; }
+.cm-sec h3 { font-family: system-ui, sans-serif; font-size: .8rem; font-weight: 600; color: #8a867b; padding-top: 4px; }
+.tpl-cm .t-skills li { background: rgba(0, 0, 0, .05); border-radius: 4px; padding: 2px 10px; font-family: system-ui, sans-serif; font-size: .85rem; }
+.tpl-cm .t-sub, .tpl-cm .t-meta { font-family: system-ui, sans-serif; }
+.tpl-cm .t-link { color: var(--accent); }
+.tpl-cm .t-contact a { border-bottom: 2px solid var(--accent); }
+.cm-foot { padding-top: 28px; font-family: system-ui, sans-serif; font-size: .8rem; color: #8a867b; }
+@media (max-width: 640px) { .cm-sec { grid-template-columns: 1fr; gap: 12px; } }
+
+/* ---------- Creative Studio ---------- */
+.tpl-cs { background: #111; color: #fff; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+.cs-hero { background: var(--accent); color: #111; padding: clamp(28px, 5vw, 56px) clamp(20px, 6vw, 80px) clamp(48px, 8vw, 96px); position: relative; overflow: hidden; }
+.cs-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: clamp(40px, 8vw, 90px); }
+.cs-top nav a { font-weight: 600; }
+.cs-top nav a:hover { text-decoration: underline; }
+.cs-hero h1 { font-size: clamp(2.8rem, 10vw, 7.5rem); line-height: .92; letter-spacing: -.05em; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; max-width: 85%; }
+.cs-hero h2 { margin-top: 18px; font-size: 1.25rem; font-weight: 700; }
+.cs-sum { margin-top: 10px; max-width: 46ch; font-weight: 500; }
+.tpl-cs .t-avatar { position: absolute; right: clamp(16px, 5vw, 64px); bottom: clamp(16px, 4vw, 48px); width: clamp(72px, 14vw, 160px); height: clamp(72px, 14vw, 160px); background: #111; color: var(--accent); border-radius: 24px; transform: rotate(6deg); }
+.cs-body { padding: 28px clamp(20px, 6vw, 80px) 56px; }
+.tpl-cs .t-socials a { background: #fff; color: #111; font-weight: 700; border-radius: 999px; padding: 6px 14px; font-size: .85rem; }
+.tpl-cs .t-socials a:hover { background: var(--accent); }
+.cs-sec { padding: 44px 0 8px; }
+.cs-sec h3 { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: -.03em; text-transform: uppercase; margin-bottom: 24px; border-top: 3px solid var(--accent); padding-top: 14px; }
+.tpl-cs .t-skills li { background: var(--accent); color: #111; font-weight: 700; border-radius: 999px; padding: 5px 14px; font-size: .88rem; }
+.tpl-cs .t-item { border-left: 4px solid var(--accent); padding-left: 16px; }
+.tpl-cs .t-link { color: var(--accent); }
+.cs-foot { margin-top: 40px; font-size: .8rem; opacity: .5; }
+
+/* ---------- Professional ---------- */
+.tpl-pro { background: #eef1f5; color: #18202b; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding: clamp(0px, 3vw, 32px); }
+.pro-layout { display: grid; grid-template-columns: 300px 1fr; max-width: 1100px; margin: 0 auto; background: #fff; box-shadow: 0 10px 40px rgba(20, 33, 61, .12); }
+.pro-side { background: #14213d; color: #e8ecf4; padding: 40px 28px; display: grid; gap: 30px; align-content: start; justify-items: start; }
+.pro-side section { width: 100%; }
+.pro-side h3 { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; padding-bottom: 8px; margin-bottom: 14px; border-bottom: 2px solid var(--accent); }
+.tpl-pro .t-avatar { width: 120px; height: 120px; background: #fff; color: #14213d; }
+.pro-side .t-skills li { background: rgba(255, 255, 255, .1); border-radius: 6px; padding: 3px 10px; font-size: .85rem; }
+.pro-side .t-contact { font-size: .9rem; overflow-wrap: anywhere; }
+.pro-side .t-socials a { text-decoration: underline; text-underline-offset: 3px; font-size: .88rem; }
+.pro-main { padding: 48px clamp(24px, 5vw, 56px); display: grid; gap: 34px; align-content: start; }
+.pro-head h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -.02em; color: #14213d; }
+.pro-head h2 { margin-top: 6px; font-size: 1.1rem; font-weight: 500; color: var(--accent); }
+.pro-head p { margin-top: 14px; color: #4a5568; max-width: 60ch; }
+.pro-main h3 { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #14213d; padding-bottom: 8px; margin-bottom: 16px; border-bottom: 2px solid #e6eaf0; }
+.tpl-pro .t-link { color: var(--accent); }
+@media (max-width: 760px) { .pro-layout { grid-template-columns: 1fr; } .tpl-pro { padding: 0; } }

@@ -1,0 +1,69 @@
+// Authentication through Supabase Auth. Passwords are hashed and sessions are managed by Supabase.
+import { supabase } from '../lib/supabase'
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const NOT_CONFIGURED =
+  'Supabase is not set up yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_KEY to .env.local and restart the dev server.'
+
+export function mapUser(u) {
+  if (!u) return null
+  return { id: u.id, email: u.email, name: u.user_metadata?.full_name || '' }
+}
+
+export function validatePassword(password) {
+  if (password.length < 8) return 'Use at least 8 characters.'
+  if (!/[a-z]/.test(password) || !/[A-Z]/.test(password)) return 'Include both uppercase and lowercase letters.'
+  if (!/\d/.test(password)) return 'Include at least one number.'
+  return ''
+}
+
+// Returns { user, needsConfirmation }.
+export async function register({ name, email, password, confirm }) {
+  if (!supabase) throw new Error(NOT_CONFIGURED)
+  const cleanName = (name || '').trim()
+  const cleanEmail = (email || '').trim().toLowerCase()
+  if (!cleanName) throw new Error('Enter your full name.')
+  if (!EMAIL_RE.test(cleanEmail)) throw new Error('Enter a valid email address.')
+  const pwError = validatePassword(password || '')
+  if (pwError) throw new Error(pwError)
+  if (password !== confirm) throw new Error('Passwords do not match.')
+
+  const { data, error } = await supabase.auth.signUp({
+    email: cleanEmail,
+    password,
+    options: {
+      data: { full_name: cleanName },
+      // Where the confirmation link sends the user. They arrive already signed in.
+      emailRedirectTo: `${window.location.origin}/welcome`,
+    },
+  })
+  if (error) {
+    if (/already registered/i.test(error.message)) throw new Error('An account with this email already exists. Log in instead.')
+    if (/rate limit/i.test(error.message)) throw new Error('Too many attempts. Please wait a few minutes and try again.')
+    throw new Error(error.message)
+  }
+  // With email confirmation on, an existing email comes back as a user with no identities.
+  if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    throw new Error('An account with this email already exists. Log in instead.')
+  }
+  if (!data.session) return { user: null, needsConfirmation: true }
+  return { user: mapUser(data.user), needsConfirmation: false }
+}
+
+export async function login({ email, password }) {
+  if (!supabase) throw new Error(NOT_CONFIGURED)
+  const cleanEmail = (email || '').trim().toLowerCase()
+  if (!EMAIL_RE.test(cleanEmail)) throw new Error('Enter a valid email address.')
+  if (!password) throw new Error('Enter your password.')
+  const { data, error } = await supabase.auth.signInWithPassword({ email: cleanEmail, password })
+  if (error) {
+    if (/not confirmed/i.test(error.message)) throw new Error('Please confirm your email first. Check your inbox for the link.')
+    if (/invalid login/i.test(error.message)) throw new Error('Incorrect email or password.')
+    throw new Error(error.message)
+  }
+  return mapUser(data.user)
+}
+
+export async function logout() {
+  if (supabase) await supabase.auth.signOut()
+}

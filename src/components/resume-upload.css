@@ -1,0 +1,21 @@
+/* Resume upload card on the Create portfolio page */
+.db .rs-card { border: 1px dashed var(--line2); border-radius: 16px; background: var(--panel); padding: 22px; }
+.db .rs-card.drag { border-color: var(--lime); background: rgba(200, 245, 66, .06); }
+.db .rs-card.solid { border-style: solid; }
+.db .rs-head { display: flex; align-items: flex-start; gap: 14px; }
+.db .rs-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(200, 245, 66, .1); color: var(--lime); }
+.db .rs-head h3 { font-size: 1rem; }
+.db .rs-head p { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+.db .rs-head .db-btn { margin-left: auto; flex: none; }
+.db .rs-error { margin-top: 14px; }
+.db .rs-progress { margin-top: 16px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.db .rs-progress span { display: block; height: 100%; width: 35%; border-radius: 4px; background: var(--lime); animation: rs-slide 1.1s ease-in-out infinite; }
+@keyframes rs-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+@media (prefers-reduced-motion: reduce) { .db .rs-progress span { animation: none; width: 60%; } }
+.db .rs-found { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; margin: 18px 0 0; padding: 0; list-style: none; }
+.db .rs-found li { display: flex; align-items: center; gap: 8px; font-size: .88rem; }
+.db .rs-found li.ok svg { color: var(--lime); }
+.db .rs-found li.miss { color: var(--muted); }
+.db .rs-found li.miss svg { color: #5d5d66; }
+.db .rs-found em { font-style: normal; color: var(--muted); }
+.db .rs-note { margin-top: 14px; font-size: .84rem; color: var(--muted); }

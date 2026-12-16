@@ -1,0 +1,37 @@
+<!-- Paste this into Supabase: Authentication -> Emails -> Templates -> Confirm sign up -->
+<!-- Subject: Welcome to Web Portfolio - confirm your email -->
+<div style="margin:0;padding:32px 16px;background:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;border:1px solid #e6e8ec;">
+      <tr>
+        <td style="padding:32px 32px 8px;">
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+            <td style="width:32px;height:32px;background:#c8f542;border-radius:9px;text-align:center;font-weight:800;color:#0a0a0b;font-size:17px;">W</td>
+            <td style="padding-left:10px;font-size:18px;font-weight:700;color:#0a0a0b;">web<span style="color:#8e8e97;font-weight:500;">portfolio</span></td>
+          </tr></table>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:20px 32px 0;">
+          <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#0a0a0b;">Welcome! Confirm your email</h1>
+          <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#4a4a52;">
+            Thanks for signing up for Web Portfolio. Tap the button below to confirm your email address.
+            You’ll be signed in automatically and can start building your portfolio right away.
+          </p>
+          <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#c8f542;color:#0a0a0b;text-decoration:none;font-weight:700;font-size:15px;padding:13px 26px;border-radius:10px;">Confirm my email</a>
+          <p style="margin:24px 0 0;font-size:13px;line-height:1.6;color:#8e8e97;">
+            Button not working? Copy and paste this link into your browser:<br>
+            <a href="{{ .ConfirmationURL }}" style="color:#4a4a52;word-break:break-all;">{{ .ConfirmationURL }}</a>
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:28px 32px 32px;">
+          <p style="margin:0;border-top:1px solid #e6e8ec;padding-top:18px;font-size:12px;line-height:1.6;color:#8e8e97;">
+            You received this email because someone signed up to Web Portfolio with this address.
+            If that wasn’t you, you can safely ignore this message.
+          </p>
+        </td>
+      </tr>
+    </table>
+  </div>
+  
