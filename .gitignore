@@ -6,3 +6,8 @@ node_modules/
 dist/
 build/
 .DS_Store
+supabase/.env
+supabase/.env.*
+supabase/.temp/
+supabase/.branches/
+.vscode/
