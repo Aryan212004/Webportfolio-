@@ -5,6 +5,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const NOT_CONFIGURED =
   'Supabase is not set up yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_KEY to .env.local and restart the dev server.'
 
+// Full address of a page in this app, including the base path. BASE_URL is '/' in dev and on your
+// own domain, and '/Webportfolio-/' on the github.io address. It always ends with a slash.
+const appUrl = (path) => `${window.location.origin}${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+
 export function mapUser(u) {
   if (!u) return null
   return {
@@ -38,7 +42,7 @@ export async function register({ name, email, password, confirm }) {
     options: {
       data: { full_name: cleanName },
       // Where the confirmation link sends the user. They arrive already signed in.
-      emailRedirectTo: `${window.location.origin}/welcome`,
+      emailRedirectTo: appUrl('welcome'),
     },
   })
   if (error) {
@@ -75,7 +79,7 @@ export async function loginWithGoogle() {
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: {
-      redirectTo: `${window.location.origin}/dashboard`,
+      redirectTo: appUrl('dashboard'),
       queryParams: { prompt: 'select_account' },
     },
   })

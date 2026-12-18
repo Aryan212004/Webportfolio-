@@ -1,19 +1,27 @@
-export const BASE_DOMAIN = import.meta.env.VITE_BASE_DOMAIN || 'webportfolio.in'
+export const BASE_DOMAIN = import.meta.env.VITE_BASE_DOMAIN || 'webportfolio.website'
+
+const host = typeof window !== 'undefined' ? window.location.hostname : ''
 
 // True when running on your own machine (npm run dev).
-export const IS_LOCAL =
-  typeof window !== 'undefined' &&
-  ['localhost', '127.0.0.1'].includes(window.location.hostname)
+export const IS_LOCAL = ['localhost', '127.0.0.1'].includes(host)
 
-// Local:      http://localhost:5173/p/username
-// Production: https://username.webportfolio.in
+// Per-user subdomains (aryan.webportfolio.website) only when VITE_USE_SUBDOMAINS=true.
+// Until then every environment uses <site>/p/username links.
+export const USE_SUBDOMAINS = import.meta.env.VITE_USE_SUBDOMAINS === 'true' && !IS_LOCAL
+export const PATH_MODE = !USE_SUBDOMAINS
+
+// '/' in dev and on your own domain, '/Webportfolio-/' on the github.io address.
+const BASE_PATH = import.meta.env.BASE_URL
+
+// Path mode:  https://<site>/<base>p/username
+// Subdomains: https://username.webportfolio.website
 export const publicUrl = (username) =>
-  IS_LOCAL
-    ? `${window.location.origin}/p/${username}`
+  PATH_MODE
+    ? `${window.location.origin}${BASE_PATH}p/${username}`
     : `https://${username}.${BASE_DOMAIN}`
 
-// Shown beside the username input: a prefix locally, a suffix in production.
-export const URL_HINT = IS_LOCAL ? `${window.location.host}/p/` : `.${BASE_DOMAIN}`
+// Shown beside the username input: a prefix in path mode, a suffix for subdomains.
+export const URL_HINT = PATH_MODE ? `${window.location.host}${BASE_PATH}p/` : `.${BASE_DOMAIN}`
 
 export const RESERVED_USERNAMES = [
   'www', 'app', 'api', 'admin', 'dashboard', 'login', 'register', 'signup',

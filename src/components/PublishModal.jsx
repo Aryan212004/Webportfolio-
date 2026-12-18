@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Copy, ExternalLink } from 'lucide-react'
 import { Modal } from './ui.jsx'
 import { useToast } from './Toast.jsx'
-import { IS_LOCAL, PLAN, URL_HINT, publicUrl } from '../config'
+import { PATH_MODE, PLAN, URL_HINT, publicUrl } from '../config'
 import {
   checkUsername, getActiveSubscription, isTrialEligible, publishPortfolio, subscribeToPortfolio,
 } from '../services/portfolioService'
@@ -70,9 +70,6 @@ export default function PublishModal({ portfolio, onClose, onDone }) {
       <Modal title="Your portfolio is live" onClose={() => onDone(published)}>
         <p className="db-muted">Anyone with this link can view it:</p>
         <p className="db-url">{url}</p>
-        {IS_LOCAL && (
-          <p className="db-muted small">You are on localhost, so this link only works while your dev server is running.</p>
-        )}
         <div className="db-modal-actions">
           <button type="button" className="db-btn" onClick={copy}><Copy size={14} />Copy link</button>
           <a className="db-btn primary" href={url} target="_blank" rel="noreferrer"><ExternalLink size={14} />Open live page</a>
@@ -96,7 +93,7 @@ export default function PublishModal({ portfolio, onClose, onDone }) {
         <label className="db-field">
           <span>Username</span>
           <div className="db-suffix">
-            {IS_LOCAL && <em>{URL_HINT}</em>}
+            {PATH_MODE && <em>{URL_HINT}</em>}
             <input
               className="db-input"
               value={username}
@@ -105,7 +102,7 @@ export default function PublishModal({ portfolio, onClose, onDone }) {
               autoFocus
               maxLength={30}
             />
-            {!IS_LOCAL && <em>{URL_HINT}</em>}
+            {!PATH_MODE && <em>{URL_HINT}</em>}
           </div>
         </label>
         {username && status.ok && <p className="db-muted small">Your link: {publicUrl(username)}</p>}
@@ -122,7 +119,8 @@ export default function PublishModal({ portfolio, onClose, onDone }) {
             ) : trialOk ? (
               <p className="db-muted small">
                 <b>₹{PLAN.priceInr}/month per portfolio.</b> Try it free for {PLAN.trialDays} days. You approve UPI AutoPay or a card now,
-                and your first ₹{PLAN.priceInr} is charged only after the trial. Cancel before it ends and you pay nothing.
+                and your first ₹{PLAN.priceInr} is charged only after the trial. Razorpay takes a ₹5 verification payment that is
+                refunded automatically. Cancel before the trial ends and you pay nothing.
               </p>
             ) : (
               <p className="db-muted small">
