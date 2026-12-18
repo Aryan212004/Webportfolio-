@@ -39,6 +39,15 @@
 .auth-foot a { color: var(--a-lime); font-weight: 600; }
 .auth-foot a:hover { text-decoration: underline; }
 
+/* Google button + "or" divider */
+.auth-google { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 18px; border-radius: 12px; border: 1px solid var(--a-line2); background: #0d0d0f; color: var(--a-text); font-family: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; transition: background .15s, border-color .15s; }
+.auth-google:hover:not(:disabled) { background: #17171a; border-color: #4a4a52; }
+.auth-google:focus-visible { outline: 2px solid var(--a-lime); outline-offset: 1px; }
+.auth-google:disabled { opacity: .55; cursor: not-allowed; }
+.auth-google svg { flex: none; }
+.auth-divider { display: flex; align-items: center; gap: 12px; color: var(--a-muted); font-size: .82rem; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--a-line); }
+
 @media (max-width: 860px) {
   .auth { grid-template-columns: 1fr; }
   .auth-side { display: none; }

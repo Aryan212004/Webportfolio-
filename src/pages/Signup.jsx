@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, MailCheck } from 'lucide-react'
 import AuthLayout from '../components/AuthLayout.jsx'
+import GoogleButton from '../components/GoogleButton.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 
 export default function Signup() {
@@ -56,6 +57,7 @@ export default function Signup() {
     >
       <form className="auth-form" onSubmit={submit} noValidate>
         {!configured && <p className="auth-error">Supabase keys are missing. Add them to .env.local and restart the dev server.</p>}
+        <GoogleButton label="Sign up with Google" onError={setError} />
         <label className="auth-field">
           <span>Full name</span>
           <input className="auth-input" autoComplete="name" placeholder="Your full name" value={form.name} onChange={set('name')} autoFocus />

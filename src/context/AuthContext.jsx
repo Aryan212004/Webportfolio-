@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase'
-import { login, logout, mapUser, register } from '../services/authService'
+import { login, loginWithGoogle, logout, mapUser, register } from '../services/authService'
 import { saveAccount } from '../services/portfolioService'
 
 const AuthContext = createContext(null)
@@ -51,6 +51,7 @@ export function AuthProvider({ children }) {
       setUser(u)
       return u
     },
+    signInWithGoogle: () => loginWithGoogle(),
     signOut: async () => {
       await logout()
       setUser(null)

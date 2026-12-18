@@ -7,7 +7,11 @@ const NOT_CONFIGURED =
 
 export function mapUser(u) {
   if (!u) return null
-  return { id: u.id, email: u.email, name: u.user_metadata?.full_name || '' }
+  return {
+    id: u.id,
+    email: u.email,
+    name: u.user_metadata?.full_name || u.user_metadata?.name || '',
+  }
 }
 
 export function validatePassword(password) {
@@ -62,6 +66,20 @@ export async function login({ email, password }) {
     throw new Error(error.message)
   }
   return mapUser(data.user)
+}
+
+// Same call for sign in and sign up: a new Google account creates the user, an existing one logs in.
+// The browser leaves for Google and comes back to /dashboard already signed in.
+export async function loginWithGoogle() {
+  if (!supabase) throw new Error(NOT_CONFIGURED)
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: `${window.location.origin}/dashboard`,
+      queryParams: { prompt: 'select_account' },
+    },
+  })
+  if (error) throw new Error(error.message)
 }
 
 export async function logout() {

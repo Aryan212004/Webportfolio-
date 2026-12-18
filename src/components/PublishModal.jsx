@@ -2,16 +2,29 @@ import { useEffect, useState } from 'react'
 import { Copy, ExternalLink } from 'lucide-react'
 import { Modal } from './ui.jsx'
 import { useToast } from './Toast.jsx'
-import { IS_LOCAL, URL_HINT, publicUrl } from '../config'
-import { checkUsername, publishPortfolio } from '../services/portfolioService'
+import { IS_LOCAL, PLAN, URL_HINT, publicUrl } from '../config'
+import {
+  checkUsername, getActiveSubscription, isTrialEligible, publishPortfolio, subscribeToPortfolio,
+} from '../services/portfolioService'
 import { copyText } from '../utils'
+
+const fmtDate = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
 export default function PublishModal({ portfolio, onClose, onDone }) {
   const toast = useToast()
   const [username, setUsername] = useState(portfolio.username || '')
   const [status, setStatus] = useState({ ok: null, msg: '' })
   const [busy, setBusy] = useState(false)
+  const [step, setStep] = useState('')
+  const [error, setError] = useState('')
   const [published, setPublished] = useState(null)
+  const [sub, setSub] = useState(undefined) // undefined = loading, null = none
+  const [trialOk, setTrialOk] = useState(true)
+
+  useEffect(() => {
+    getActiveSubscription(portfolio.id).then(setSub).catch(() => setSub(null))
+    isTrialEligible().then(setTrialOk)
+  }, [portfolio.id])
 
   useEffect(() => {
     if (!username) {
@@ -29,14 +42,21 @@ export default function PublishModal({ portfolio, onClose, onDone }) {
   const submit = async (e) => {
     e.preventDefault()
     setBusy(true)
+    setError('')
     try {
+      if (!sub) {
+        // Opens Razorpay, confirms the payment with the server, which also publishes the portfolio.
+        setSub(await subscribeToPortfolio(portfolio.id, username, setStep))
+      }
+      setStep('Publishing…')
       const updated = await publishPortfolio(portfolio.id, username)
       toast('Published')
       setPublished(updated)
     } catch (err) {
-      setStatus({ ok: false, msg: err.message })
+      setError(err.message)
     } finally {
       setBusy(false)
+      setStep('')
     }
   }
 
@@ -51,9 +71,7 @@ export default function PublishModal({ portfolio, onClose, onDone }) {
         <p className="db-muted">Anyone with this link can view it:</p>
         <p className="db-url">{url}</p>
         {IS_LOCAL && (
-          <p className="db-muted small">
-            You are on localhost, so this link only works in this browser. Your data is stored in localStorage until the backend is connected.
-          </p>
+          <p className="db-muted small">You are on localhost, so this link only works while your dev server is running.</p>
         )}
         <div className="db-modal-actions">
           <button type="button" className="db-btn" onClick={copy}><Copy size={14} />Copy link</button>
@@ -63,6 +81,13 @@ export default function PublishModal({ portfolio, onClose, onDone }) {
       </Modal>
     )
   }
+
+  const loading = sub === undefined
+  const buttonLabel = sub
+    ? 'Publish'
+    : trialOk
+      ? `Start ${PLAN.trialDays}-day free trial & publish`
+      : `Subscribe ₹${PLAN.priceInr}/month & publish`
 
   return (
     <Modal title="Publish your portfolio" onClose={onClose}>
@@ -83,14 +108,35 @@ export default function PublishModal({ portfolio, onClose, onDone }) {
             {!IS_LOCAL && <em>{URL_HINT}</em>}
           </div>
         </label>
-        {username && status.ok && (
-          <p className="db-muted small">Your link: {publicUrl(username)}</p>
-        )}
+        {username && status.ok && <p className="db-muted small">Your link: {publicUrl(username)}</p>}
         {status.msg && <p className={`db-hint ${status.ok ? 'ok' : 'bad'}`}>{status.msg}</p>}
+
+        {!loading && (
+          <div className="db-plan">
+            {sub ? (
+              <p className="db-muted small">
+                {sub.status === 'trialing' && sub.trialEndsAt
+                  ? `Free trial active until ${fmtDate(sub.trialEndsAt)}, then ₹${PLAN.priceInr}/month. Cancel anytime before then to pay nothing.`
+                  : `Subscription active (₹${PLAN.priceInr}/month for this portfolio).`}
+              </p>
+            ) : trialOk ? (
+              <p className="db-muted small">
+                <b>₹{PLAN.priceInr}/month per portfolio.</b> Try it free for {PLAN.trialDays} days. You approve UPI AutoPay or a card now,
+                and your first ₹{PLAN.priceInr} is charged only after the trial. Cancel before it ends and you pay nothing.
+              </p>
+            ) : (
+              <p className="db-muted small">
+                <b>₹{PLAN.priceInr}/month per portfolio</b>, charged when you subscribe. Cancel anytime from My Portfolios.
+              </p>
+            )}
+          </div>
+        )}
+
+        {error && <p className="db-hint bad">{error}</p>}
         <div className="db-modal-actions">
           <button type="button" className="db-btn" onClick={onClose}>Cancel</button>
-          <button type="submit" className="db-btn primary" disabled={busy || !status.ok}>
-            {busy ? 'Publishing…' : 'Publish'}
+          <button type="submit" className="db-btn primary" disabled={busy || loading || !status.ok}>
+            {busy ? step || 'Please wait…' : buttonLabel}
           </button>
         </div>
       </form>
