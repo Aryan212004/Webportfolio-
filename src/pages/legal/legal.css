@@ -1,0 +1,86 @@
+.legal-page {
+    min-height: 100vh;
+    background: #0a0a0a;
+    color: #e7e7e7;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+  }
+  .legal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 5vw, 64px);
+    border-bottom: 1px solid #1c1c1c;
+  }
+  .legal-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.15rem;
+  }
+  .legal-brand span:last-child { color: #9a9a9a; }
+  .legal-brand strong { color: #fff; }
+  .legal-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #d4f55a;
+    color: #0a0a0a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+  }
+  .legal-back {
+    color: #d4f55a;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .legal-back:hover { text-decoration: underline; }
+  .legal-main {
+    flex: 1;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 20px 72px;
+    box-sizing: border-box;
+  }
+  .legal-main h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    margin: 0 0 8px;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .legal-updated { color: #8a8a8a; margin: 0 0 32px; }
+  .legal-main h2 {
+    font-size: 1.25rem;
+    color: #fff;
+    margin: 36px 0 10px;
+  }
+  .legal-main p,
+  .legal-main li {
+    color: #bdbdbd;
+    line-height: 1.7;
+    font-size: 1rem;
+  }
+  .legal-main ul { padding-left: 22px; margin: 8px 0; }
+  .legal-main li { margin: 6px 0; }
+  .legal-main a { color: #d4f55a; }
+  .legal-footer {
+    border-top: 1px solid #1c1c1c;
+    padding: 24px clamp(20px, 5vw, 64px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    align-items: center;
+    justify-content: space-between;
+    color: #7a7a7a;
+    font-size: 0.9rem;
+  }
+  .legal-footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .legal-footer a { color: #b5b5b5; text-decoration: none; }
+  .legal-footer a:hover { color: #d4f55a; }

@@ -1,12 +1,39 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, FileText, LayoutTemplate, Globe2, Menu, Sparkles, X } from 'lucide-react'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 const templates = [
   { name: 'Developer Dark', type: 'For developers', style: 'dark', tag: 'Popular' },
   { name: 'Clean Minimal', type: 'For everyone', style: 'light', tag: 'Simple' },
   { name: 'Creative Studio', type: 'For creatives', style: 'color', tag: 'Bold' },
 ]
+
+const footerLinksStyle = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '24px',
+  flexWrap: 'wrap',
+}
+
+function FooterLink({ to, children }) {
+  const [hover, setHover] = useState(false)
+  return (
+    <Link
+      to={to}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        color: hover ? '#d4f55a' : 'inherit',
+        opacity: hover ? 1 : 0.8,
+        textDecoration: 'none',
+        whiteSpace: 'nowrap',
+        transition: 'color 0.15s ease, opacity 0.15s ease',
+      }}
+    >
+      {children}
+    </Link>
+  )
+}
 
 function Logo() {
   return <a className="brand" href="#top"><span className="brand-mark">W</span><span>web<span className="brand-light">portfolio</span></span></a>
@@ -146,7 +173,15 @@ function Landing() {
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-inner"><Logo /><span>© 2026 Web Portfolio. Built to help your work get noticed.</span><a href="#top">Back to top ↑</a></div>
+        <div className="container footer-inner">
+          <Logo />
+          <span>© 2026 Web Portfolio. Built to help your work get noticed.</span>
+          <nav style={footerLinksStyle} aria-label="Legal">
+            <FooterLink to="/privacy">Privacy Policy</FooterLink>
+            <FooterLink to="/terms">Terms of Service</FooterLink>
+          </nav>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </footer>
     </div>
   )
