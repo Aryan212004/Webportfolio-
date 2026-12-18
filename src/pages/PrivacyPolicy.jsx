@@ -28,6 +28,12 @@ export default function PrivacyPolicy() {
           similar content), plus the template and settings you choose.
         </li>
         <li>
+          <strong>Payment information:</strong> when you subscribe, payment is processed by
+          Razorpay. We do not receive or store your card number, UPI ID, CVV or bank details.
+          We only receive limited information about the transaction from Razorpay, such as
+          payment and subscription IDs, the amount, the payment status and the date.
+        </li>
+        <li>
           <strong>Technical data:</strong> basic information such as browser type, device and
           IP address that is generated when you connect to our hosting and authentication
           providers.
@@ -38,6 +44,7 @@ export default function PrivacyPolicy() {
       <ul>
         <li>To create and manage your account and sign you in.</li>
         <li>To turn your resume into a portfolio and let you edit, preview and publish it.</li>
+        <li>To process your subscription payments, renewals and refunds.</li>
         <li>To send essential emails such as account confirmation and password reset.</li>
         <li>To respond to support requests and keep the Service secure and working.</li>
       </ul>
@@ -63,6 +70,7 @@ export default function PrivacyPolicy() {
       <ul>
         <li>Supabase, for authentication and data storage.</li>
         <li>Google, for optional Google sign-in.</li>
+        <li>Razorpay, for secure payment processing.</li>
         <li>GitHub Pages, for website hosting.</li>
       </ul>
       <p>
@@ -79,48 +87,80 @@ export default function PrivacyPolicy() {
       <h2>7. Cookies and local storage</h2>
       <p>
         We use browser storage (such as local storage and cookies) to keep you signed in and
-        remember your session. We do not use advertising cookies.
+        remember your session. We do not use advertising cookies. Our payment provider may set
+        its own cookies while you complete a payment.
       </p>
 
-      <h2>8. Data retention and deletion</h2>
+      <h2>8. Payments, cancellation and refunds</h2>
+      <p>
+        Paid plans are billed through Razorpay. When you start a subscription, a small
+        refundable verification amount of ₹5 is charged to set up recurring payments, and the
+        monthly plan fee of ₹49 is then charged every month until you cancel.
+      </p>
+      <ul>
+        <li>
+          <strong>Cancellation:</strong> you can cancel your subscription at any time. After you
+          cancel, you will not be charged again, and your plan stays active until the end of the
+          period you have already paid for.
+        </li>
+        <li>
+          <strong>Refunds:</strong> if you believe you were charged by mistake, were charged
+          after cancelling, or have another valid reason, email us at{' '}
+          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> within 7 days of the
+          payment. Include the email address on your account, the payment date and amount, and
+          the reason for your request.
+        </li>
+        <li>
+          <strong>Review:</strong> we review every request. If your reason is valid, we will
+          refund the amount.
+        </li>
+        <li>
+          <strong>Timeline:</strong> approved refunds are sent back to the original payment
+          method through Razorpay. They usually take 5-7 business days to appear, depending on
+          your bank or card issuer.
+        </li>
+      </ul>
+
+      <h2>9. Data retention and deletion</h2>
       <p>
         We keep your data for as long as your account is active. You can request deletion of
         your account and associated data at any time by emailing{' '}
         <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. We will act on verified
-        requests within a reasonable time, except where we must retain certain data by law.
+        requests within a reasonable time, except where we must retain certain data by law,
+        such as transaction records.
       </p>
 
-      <h2>9. Your rights</h2>
+      <h2>10. Your rights</h2>
       <p>
         You may request access to, correction of, or deletion of your personal data, and you may
         withdraw consent for processing, by contacting us at the email below. You can also edit
         most of your information directly in your account.
       </p>
 
-      <h2>10. Security</h2>
+      <h2>11. Security</h2>
       <p>
         We use reasonable technical and organizational measures to protect your data, including
         encrypted connections (HTTPS) and hashed passwords. No online service can be guaranteed
         to be completely secure.
       </p>
 
-      <h2>11. Children</h2>
+      <h2>12. Children</h2>
       <p>
         The Service is not intended for anyone under 18. We do not knowingly collect personal
         data from children. If you believe a child has given us data, contact us and we will
         delete it.
       </p>
 
-      <h2>12. Changes to this policy</h2>
+      <h2>13. Changes to this policy</h2>
       <p>
         We may update this policy from time to time. The "Last updated" date at the top shows the
         latest version. Continued use of the Service after changes means you accept the updated
         policy.
       </p>
 
-      <h2>13. Contact us</h2>
+      <h2>14. Contact us</h2>
       <p>
-        Questions or requests about privacy? Email us at{' '}
+        Questions or requests about privacy, payments or refunds? Email us at{' '}
         <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
       </p>
     </LegalLayout>
