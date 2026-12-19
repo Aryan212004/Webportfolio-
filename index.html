@@ -3,12 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080b12" />
-    <meta name="description" content="Create a professional portfolio website with Web Portfolio." />
-    <title>Web Portfolio — Your work, beautifully presented</title>
+    <title>Web Portfolio – Build Your Professional Portfolio Website</title>
+    <meta name="description" content="Create your professional portfolio website in minutes. Turn your resume into a beautiful online portfolio, pick a template and share your link." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://webportfolio.website/" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Web Portfolio" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Web Portfolio – Build Your Professional Portfolio Website" />
+    <meta property="og:description" content="Create your professional portfolio website in minutes. Turn your resume into a beautiful online portfolio, pick a template and share your link." />
+    <meta property="og:url" content="https://webportfolio.website/" />
+    <meta property="og:image" content="https://webportfolio.website/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Web Portfolio – Build Your Professional Portfolio Website" />
+    <meta name="twitter:description" content="Create your professional portfolio website in minutes. Turn your resume into a beautiful online portfolio, pick a template and share your link." />
+    <meta name="twitter:image" content="https://webportfolio.website/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://webportfolio.website/#website",
+            "url": "https://webportfolio.website/",
+            "name": "Web Portfolio"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://webportfolio.website/#app",
+            "name": "Web Portfolio",
+            "url": "https://webportfolio.website/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "A portfolio website builder that turns your resume into a professional portfolio website.",
+            "offers": {
+              "@type": "Offer",
+              "price": "49",
+              "priceCurrency": "INR"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Web Portfolio turns your resume into a professional portfolio website. Please enable JavaScript to use it.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

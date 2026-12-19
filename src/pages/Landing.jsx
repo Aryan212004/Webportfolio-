@@ -15,6 +15,14 @@ const footerLinksStyle = {
   flexWrap: 'wrap',
 }
 
+const guideLinksStyle = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: '10px 24px',
+  padding: '0 0 32px',
+  fontSize: '.85rem',
+}
+
 function FooterLink({ to, children }) {
   const [hover, setHover] = useState(false)
   return (
@@ -88,8 +96,8 @@ function Landing() {
         <section className="hero container">
           <div className="hero-glow" />
           <div className="eyebrow"><span className="status-dot" /> YOUR PROFESSIONAL STORY, ONLINE</div>
-          <h1>Your work deserves<br />a <span>beautiful</span> website.</h1>
-          <p className="hero-description">Turn your resume into a professional portfolio in minutes. Choose a design, add your details and share your own corner of the internet.</p>
+          <h1>Turn your resume into a<br /><span>beautiful</span> portfolio website.</h1>
+          <p className="hero-description">Upload your resume, choose a template, edit your details and publish your own portfolio link in minutes. No coding or design skills needed.</p>
           <div className="hero-actions">
             <button className="button button-primary button-large" onClick={() => document.querySelector('#templates')?.scrollIntoView({ behavior: 'smooth' })}>Explore templates <ArrowRight size={17} /></button>
             <a className="button button-secondary button-large" href="#how-it-works">See how it works <ArrowDown size={16} /></a>
@@ -111,7 +119,7 @@ function Landing() {
                   <p>Full-stack developer crafting thoughtful, useful and user-friendly digital products.</p>
                   <span className="demo-link">EXPLORE MY WORK <ArrowUpRight size={12} /></span>
                 </div>
-                <div className="demo-visual"><div className="demo-orbit orbit-one" /><div className="demo-orbit orbit-two" /><div className="demo-initials">AG</div><span className="demo-chip">AVAILABLE FOR WORK ↗</span></div>
+                <div className="demo-visual"><div className="demo-orbit orbit-one" /><div className="demo-orbit orbit-two" /><div className="demo-initials">LG</div><span className="demo-chip">AVAILABLE FOR WORK ↗</span></div>
               </div>
               <div className="demo-bottom"><span>SELECTED WORK — 2026</span><span>SCROLL TO EXPLORE ↓</span></div>
             </div>
@@ -182,6 +190,12 @@ function Landing() {
           </nav>
           <a href="#top">Back to top ↑</a>
         </div>
+        <nav className="container" style={guideLinksStyle} aria-label="Guides">
+          <FooterLink to="/resume-to-portfolio">Resume to portfolio</FooterLink>
+          <FooterLink to="/portfolio-website-builder">Portfolio website builder</FooterLink>
+          <FooterLink to="/portfolio-for-students">Portfolio for students</FooterLink>
+          <FooterLink to="/portfolio-for-developers">Portfolio for developers</FooterLink>
+        </nav>
       </footer>
     </div>
   )

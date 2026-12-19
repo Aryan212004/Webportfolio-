@@ -33,7 +33,9 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_KEY: ${{ secrets.VITE_SUPABASE_KEY }}
 
-      - run: cp dist/index.html dist/404.html
+      # Writes a real HTML page for each public route, plus sitemap.xml, robots.txt and 404.html.
+      # (This replaces the old "cp dist/index.html dist/404.html" step.)
+      - run: node scripts/generate-seo-pages.mjs
 
       - uses: actions/upload-pages-artifact@v3
         with:
