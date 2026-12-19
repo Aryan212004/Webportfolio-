@@ -1,9 +1,19 @@
 // Data-driven templates. Each entry = a layout (see layouts.jsx) + a colour/font theme.
 // To add another template, append one object here. No other file needs to change.
+// IMPORTANT: never change or remove an existing `id` - saved portfolios reference it.
 const LIGHT = { bg: '#ffffff', fg: '#111827', muted: '#6b7280', card: '#f9fafb', line: '#e5e7eb' }
 const DARK = { bg: '#0a0a0b', fg: '#f1f1f3', muted: '#8e8e97', card: '#121214', line: '#26262a' }
 
+// Two soft colour blobs used as the background of the "glass" layout.
+const glass = (c1, c2) =>
+  `radial-gradient(900px 520px at 12% 0%, ${c1}, transparent 60%), radial-gradient(800px 520px at 92% 8%, ${c2}, transparent 60%)`
+const GLASS_CARD = 'rgba(255,255,255,.07)'
+const GLASS_LINE = 'rgba(255,255,255,.14)'
+
 export const GENERIC_TEMPLATES = [
+  /* =====================================================================
+     ORIGINAL TEMPLATES (do not edit ids)
+     ===================================================================== */
   { id: 'midnight-split', name: 'Midnight Split', tagline: 'Sticky sidebar, deep navy', category: 'Developer', layout: 'split', defaultAccent: '#7c9cff',
     theme: { bg: '#0b1020', fg: '#e8ecff', muted: '#8f9ac0', card: '#101733', line: '#222c4d', font: 'sans', radius: 14 } },
   { id: 'paper-split', name: 'Paper Split', tagline: 'Warm paper, serif type', category: 'Minimal', layout: 'split', defaultAccent: '#b45309',
@@ -63,4 +73,188 @@ export const GENERIC_TEMPLATES = [
     theme: { bg: '#fdf8ee', fg: '#26200f', muted: '#7d7358', card: '#f5eedb', line: '#e6dcc0', font: 'serif', radius: 8 } },
   { id: 'night-centered', name: 'Night Centered', tagline: 'Dark and focused', category: 'Minimal', layout: 'centered', defaultAccent: '#f472b6',
     theme: { bg: '#0c0a14', fg: '#f3effa', muted: '#9b94b3', card: '#15111f', line: '#262036', font: 'sans', radius: 12 } },
+
+  /* =====================================================================
+     NEW TEMPLATES
+     ===================================================================== */
+
+  /* ---------- split (sidebar) ---------- */
+  { id: 'crimson-split', name: 'Crimson Split', tagline: 'Deep wine sidebar', category: 'Professional', layout: 'split', defaultAccent: '#fb7185',
+    theme: { bg: '#1c0a10', fg: '#ffe8ec', muted: '#c493a0', card: '#26101a', line: '#43202d', font: 'sans', radius: 12 } },
+  { id: 'arctic-split', name: 'Arctic Split', tagline: 'Cool white and ice blue', category: 'Minimal', layout: 'split', defaultAccent: '#0284c7',
+    theme: { bg: '#f5faff', fg: '#0c2233', muted: '#5b7a90', card: '#e8f3fc', line: '#cfe3f3', font: 'sans', radius: 10 } },
+  { id: 'graphite-split', name: 'Graphite Split', tagline: 'Neutral grey, lime accent', category: 'Developer', layout: 'split', defaultAccent: '#bef264',
+    theme: { bg: '#141414', fg: '#ededed', muted: '#9a9a9a', card: '#1c1c1c', line: '#2d2d2d', font: 'mono', radius: 8 } },
+  { id: 'lavender-split', name: 'Lavender Split', tagline: 'Soft purple sidebar', category: 'Creative', layout: 'split', defaultAccent: '#7c3aed',
+    theme: { bg: '#f6f2ff', fg: '#2a1b4d', muted: '#7d6ba8', card: '#ece4ff', line: '#d9cbff', font: 'rounded', radius: 16 } },
+  { id: 'sand-split', name: 'Sand Split', tagline: 'Warm desert tones', category: 'Minimal', layout: 'split', defaultAccent: '#c2410c',
+    theme: { bg: '#f8efe2', fg: '#3a2a18', muted: '#8a7258', card: '#efe2cc', line: '#dccaa8', font: 'serif', radius: 8 } },
+  { id: 'ink-split', name: 'Ink Split', tagline: 'Black ink, gold detail', category: 'Professional', layout: 'split', defaultAccent: '#f5c542',
+    theme: { bg: '#0a0a0a', fg: '#f5f1e6', muted: '#a59f8c', card: '#131313', line: '#2a2a2a', font: 'serif', radius: 4 } },
+  { id: 'ocean-split', name: 'Ocean Split', tagline: 'Deep sea teal', category: 'Professional', layout: 'split', defaultAccent: '#2dd4bf',
+    theme: { bg: '#06222b', fg: '#dff7f5', muted: '#82b5b8', card: '#0a2f3a', line: '#15495a', font: 'sans', radius: 12 } },
+  { id: 'blush-split', name: 'Blush Split', tagline: 'Light blush, rose type', category: 'Creative', layout: 'split', defaultAccent: '#e11d48',
+    theme: { bg: '#fff5f6', fg: '#43101c', muted: '#a0677a', card: '#ffe8ec', line: '#fccdd6', font: 'rounded', radius: 14 } },
+
+  /* ---------- terminal ---------- */
+  { id: 'matrix-terminal', name: 'Matrix', tagline: 'Neon green on black', category: 'Developer', layout: 'terminal', defaultAccent: '#00ff7f',
+    theme: { bg: '#000a04', bg2: '#000000', fg: '#b9ffd6', muted: '#4f9a70', card: '#03140b', line: '#0d3a22', font: 'mono', radius: 6 } },
+  { id: 'ice-terminal', name: 'Ice Terminal', tagline: 'Cyan on navy', category: 'Developer', layout: 'terminal', defaultAccent: '#67e8f9',
+    theme: { bg: '#071421', bg2: '#050d16', fg: '#d6f3fb', muted: '#6f9bb0', card: '#0b1d2e', line: '#16344d', font: 'mono', radius: 10 } },
+  { id: 'dracula-terminal', name: 'Dracula Shell', tagline: 'Purple and pink', category: 'Developer', layout: 'terminal', defaultAccent: '#ff79c6',
+    theme: { bg: '#282a36', bg2: '#1e1f29', fg: '#f8f8f2', muted: '#8f93b5', card: '#303241', line: '#44475a', font: 'mono', radius: 10 } },
+  { id: 'paper-terminal', name: 'Paper Terminal', tagline: 'Light mode console', category: 'Minimal', layout: 'terminal', defaultAccent: '#0f766e',
+    theme: { bg: '#fafaf7', bg2: '#ecebe4', fg: '#1f2420', muted: '#6b726c', card: '#f1f0ea', line: '#d8d6cc', font: 'mono', radius: 8 } },
+  { id: 'solar-terminal', name: 'Solar Shell', tagline: 'Solarized dark', category: 'Developer', layout: 'terminal', defaultAccent: '#b58900',
+    theme: { bg: '#002b36', bg2: '#00212b', fg: '#eee8d5', muted: '#839496', card: '#073642', line: '#0f4b5a', font: 'mono', radius: 8 } },
+  { id: 'nord-terminal', name: 'Nord Shell', tagline: 'Frosty blues', category: 'Developer', layout: 'terminal', defaultAccent: '#88c0d0',
+    theme: { bg: '#2e3440', bg2: '#242933', fg: '#eceff4', muted: '#93a0b8', card: '#3b4252', line: '#4c566a', font: 'mono', radius: 10 } },
+  { id: 'crimson-terminal', name: 'Red Alert', tagline: 'Red on black', category: 'Bold', layout: 'terminal', defaultAccent: '#ff4d4d',
+    theme: { bg: '#0d0506', bg2: '#080304', fg: '#ffdede', muted: '#a46868', card: '#170a0c', line: '#3a1519', font: 'mono', radius: 4 } },
+  { id: 'violet-terminal', name: 'Violet Shell', tagline: 'Ultraviolet glow', category: 'Creative', layout: 'terminal', defaultAccent: '#c084fc',
+    theme: { bg: '#110a1f', bg2: '#0b0615', fg: '#eadcff', muted: '#9a84c2', card: '#1a1030', line: '#33205a', font: 'mono', radius: 12 } },
+
+  /* ---------- glass ---------- */
+  { id: 'ocean-glass', name: 'Ocean Glass', tagline: 'Blue and teal frost', category: 'Creative', layout: 'glass', defaultAccent: '#38bdf8',
+    theme: { bg: '#04111f', bgImage: glass('rgba(14,165,233,.50)', 'rgba(20,184,166,.38)'), fg: '#eaf7ff', muted: '#9cc1d9', card: GLASS_CARD, line: GLASS_LINE, font: 'sans', radius: 14 } },
+  { id: 'emerald-glass', name: 'Emerald Glass', tagline: 'Green aurora', category: 'Creative', layout: 'glass', defaultAccent: '#34d399',
+    theme: { bg: '#04140f', bgImage: glass('rgba(16,185,129,.48)', 'rgba(132,204,22,.30)'), fg: '#ecfff6', muted: '#9fcdb6', card: GLASS_CARD, line: GLASS_LINE, font: 'sans', radius: 14 } },
+  { id: 'candy-glass', name: 'Candy Glass', tagline: 'Pink and cyan', category: 'Bold', layout: 'glass', defaultAccent: '#f472b6',
+    theme: { bg: '#150a1c', bgImage: glass('rgba(236,72,153,.50)', 'rgba(34,211,238,.36)'), fg: '#fff0fa', muted: '#d3a7c6', card: GLASS_CARD, line: GLASS_LINE, font: 'rounded', radius: 18 } },
+  { id: 'mono-glass', name: 'Mono Glass', tagline: 'Greyscale frost', category: 'Minimal', layout: 'glass', defaultAccent: '#e4e4e7',
+    theme: { bg: '#0b0b0d', bgImage: glass('rgba(255,255,255,.14)', 'rgba(161,161,170,.18)'), fg: '#f4f4f5', muted: '#a1a1aa', card: GLASS_CARD, line: GLASS_LINE, font: 'sans', radius: 12 } },
+  { id: 'amber-glass', name: 'Amber Glass', tagline: 'Golden glow', category: 'Creative', layout: 'glass', defaultAccent: '#fbbf24',
+    theme: { bg: '#160d03', bgImage: glass('rgba(245,158,11,.46)', 'rgba(239,68,68,.30)'), fg: '#fff7e6', muted: '#d8b98a', card: GLASS_CARD, line: GLASS_LINE, font: 'sans', radius: 14 } },
+  { id: 'midnight-glass', name: 'Midnight Glass', tagline: 'Indigo night', category: 'Professional', layout: 'glass', defaultAccent: '#818cf8',
+    theme: { bg: '#070a1f', bgImage: glass('rgba(79,70,229,.52)', 'rgba(59,130,246,.34)'), fg: '#eef0ff', muted: '#a3a9d9', card: GLASS_CARD, line: GLASS_LINE, font: 'sans', radius: 14 } },
+  { id: 'rose-glass', name: 'Rose Quartz Glass', tagline: 'Soft rose and violet', category: 'Creative', layout: 'glass', defaultAccent: '#fda4af',
+    theme: { bg: '#1a0a10', bgImage: glass('rgba(244,63,94,.40)', 'rgba(168,85,247,.30)'), fg: '#fff1f3', muted: '#d9a9b4', card: GLASS_CARD, line: GLASS_LINE, font: 'rounded', radius: 16 } },
+  { id: 'lime-glass', name: 'Lime Glass', tagline: 'Electric lime', category: 'Bold', layout: 'glass', defaultAccent: '#a3e635',
+    theme: { bg: '#0a1204', bgImage: glass('rgba(132,204,22,.44)', 'rgba(20,184,166,.30)'), fg: '#f6ffe6', muted: '#b5cf8a', card: GLASS_CARD, line: GLASS_LINE, font: 'sans', radius: 14 } },
+
+  /* ---------- bento ---------- */
+  { id: 'bento-ocean', name: 'Bento Ocean', tagline: 'Deep blue tiles', category: 'Developer', layout: 'bento', defaultAccent: '#38bdf8',
+    theme: { bg: '#07111d', fg: '#e6f2fb', muted: '#7f9db5', card: '#0d1b2c', line: '#1b3048', font: 'sans', radius: 14 } },
+  { id: 'bento-sunset', name: 'Bento Sunset', tagline: 'Warm orange tiles', category: 'Bold', layout: 'bento', defaultAccent: '#fb923c',
+    theme: { bg: '#1a0f08', fg: '#fff1e6', muted: '#c9a085', card: '#24160c', line: '#42281a', font: 'sans', radius: 16 } },
+  { id: 'bento-mint', name: 'Bento Mint', tagline: 'Fresh mint, light', category: 'Minimal', layout: 'bento', defaultAccent: '#059669',
+    theme: { bg: '#ecfdf5', fg: '#052e22', muted: '#4d8a74', card: '#ffffff', line: '#bbf0d9', font: 'rounded', radius: 18 } },
+  { id: 'bento-violet', name: 'Bento Violet', tagline: 'Purple tiles', category: 'Creative', layout: 'bento', defaultAccent: '#a78bfa',
+    theme: { bg: '#0f0a1e', fg: '#f1ecff', muted: '#9a8bc7', card: '#171030', line: '#2c2058', font: 'sans', radius: 16 } },
+  { id: 'bento-sand', name: 'Bento Sand', tagline: 'Warm neutral tiles', category: 'Minimal', layout: 'bento', defaultAccent: '#b45309',
+    theme: { bg: '#f5f0e8', fg: '#2b2318', muted: '#85775f', card: '#fffaf2', line: '#e5dac6', font: 'serif', radius: 14 } },
+  { id: 'bento-mono', name: 'Bento Mono', tagline: 'Pure black and white', category: 'Bold', layout: 'bento', defaultAccent: '#ffffff',
+    theme: { bg: '#000000', fg: '#ffffff', muted: '#8a8a8a', card: '#0e0e0e', line: '#262626', font: 'grotesk', radius: 12 } },
+  { id: 'bento-coral', name: 'Bento Coral', tagline: 'Light with coral', category: 'Creative', layout: 'bento', defaultAccent: '#f43f5e',
+    theme: { bg: '#fff4f1', fg: '#3d1410', muted: '#a2675d', card: '#ffffff', line: '#fbd5cc', font: 'rounded', radius: 20 } },
+  { id: 'bento-forest', name: 'Bento Forest', tagline: 'Dark green tiles', category: 'Professional', layout: 'bento', defaultAccent: '#4ade80',
+    theme: { bg: '#08140d', fg: '#e5f6ec', muted: '#7fa38e', card: '#0e2017', line: '#1b3a2a', font: 'sans', radius: 14 } },
+
+  /* ---------- timeline ---------- */
+  { id: 'timeline-sepia', name: 'Timeline Sepia', tagline: 'Warm paper timeline', category: 'Minimal', layout: 'timeline', defaultAccent: '#a16207',
+    theme: { bg: '#faf3e6', fg: '#2d2416', muted: '#80714f', card: '#f2e8d2', line: '#e0d2b2', font: 'serif', radius: 8 } },
+  { id: 'timeline-forest', name: 'Timeline Forest', tagline: 'Green career path', category: 'Professional', layout: 'timeline', defaultAccent: '#16a34a',
+    theme: { bg: '#f3faf5', fg: '#0f2a1a', muted: '#5a8068', card: '#e6f4ea', line: '#c5e3cf', font: 'sans', radius: 10 } },
+  { id: 'timeline-ember', name: 'Timeline Ember', tagline: 'Dark with ember glow', category: 'Bold', layout: 'timeline', defaultAccent: '#f97316',
+    theme: { bg: '#140c08', fg: '#fdeee3', muted: '#b58b72', card: '#1d120c', line: '#3a2316', font: 'sans', radius: 10 } },
+  { id: 'timeline-royal', name: 'Timeline Royal', tagline: 'Navy and gold', category: 'Professional', layout: 'timeline', defaultAccent: '#d4a017',
+    theme: { bg: '#0b1630', fg: '#eef2ff', muted: '#8f9cc4', card: '#101f42', line: '#22345f', font: 'serif', radius: 8 } },
+  { id: 'timeline-lilac', name: 'Timeline Lilac', tagline: 'Gentle purple', category: 'Creative', layout: 'timeline', defaultAccent: '#8b5cf6',
+    theme: { bg: '#faf7ff', fg: '#2b1a52', muted: '#7f6aa6', card: '#f0e9ff', line: '#ddd0fa', font: 'rounded', radius: 14 } },
+  { id: 'timeline-mono', name: 'Timeline Mono', tagline: 'Terminal-style timeline', category: 'Developer', layout: 'timeline', defaultAccent: '#22c55e',
+    theme: { bg: '#0a0a0a', fg: '#e5e5e5', muted: '#8a8a8a', card: '#111111', line: '#262626', font: 'mono', radius: 6 } },
+  { id: 'timeline-steel', name: 'Timeline Steel', tagline: 'Cool grey, professional', category: 'Professional', layout: 'timeline', defaultAccent: '#475569',
+    theme: { bg: '#f1f5f9', fg: '#0f172a', muted: '#64748b', card: '#ffffff', line: '#d9e1ea', font: 'sans', radius: 8 } },
+  { id: 'timeline-rose', name: 'Timeline Rose', tagline: 'Rose and cream', category: 'Creative', layout: 'timeline', defaultAccent: '#e11d48',
+    theme: { bg: '#fff7f5', fg: '#3f0d17', muted: '#a5656f', card: '#ffeceb', line: '#fbd2d2', font: 'serif', radius: 12 } },
+
+  /* ---------- magazine ---------- */
+  { id: 'magazine-sage', name: 'Magazine Sage', tagline: 'Green editorial', category: 'Creative', layout: 'magazine', defaultAccent: '#4d7c0f',
+    theme: { bg: '#f2f4ea', fg: '#1f2616', muted: '#6f7a58', card: '#e6ead8', line: '#cdd5b5', font: 'serif', radius: 0 } },
+  { id: 'magazine-indigo', name: 'Magazine Indigo', tagline: 'Ink-blue editorial', category: 'Professional', layout: 'magazine', defaultAccent: '#4338ca',
+    theme: { bg: '#f5f6fb', fg: '#14163a', muted: '#666a96', card: '#e9ebf7', line: '#cfd3ec', font: 'serif', radius: 0 } },
+  { id: 'magazine-ember', name: 'Magazine Ember', tagline: 'Dark editorial, orange', category: 'Bold', layout: 'magazine', defaultAccent: '#fb923c',
+    theme: { bg: '#0f0b08', fg: '#f7efe8', muted: '#a8978a', card: '#17120e', line: '#2e241b', font: 'serif', radius: 0 } },
+  { id: 'magazine-blush', name: 'Magazine Blush', tagline: 'Pink print style', category: 'Creative', layout: 'magazine', defaultAccent: '#db2777',
+    theme: { bg: '#fff2f6', fg: '#2a0c18', muted: '#9a6177', card: '#ffe3ec', line: '#f6c4d4', font: 'serif', radius: 0 } },
+  { id: 'magazine-ocean', name: 'Magazine Ocean', tagline: 'Teal cover story', category: 'Professional', layout: 'magazine', defaultAccent: '#0e7490',
+    theme: { bg: '#effafb', fg: '#082c36', muted: '#52808a', card: '#dff2f5', line: '#bfe3ea', font: 'serif', radius: 0 } },
+  { id: 'magazine-slate', name: 'Magazine Slate', tagline: 'Grey broadsheet', category: 'Minimal', layout: 'magazine', defaultAccent: '#334155',
+    theme: { bg: '#eef0f2', fg: '#111418', muted: '#697079', card: '#e1e4e8', line: '#c7ccd3', font: 'serif', radius: 0 } },
+  { id: 'magazine-neon', name: 'Magazine Neon', tagline: 'Black with neon pink', category: 'Bold', layout: 'magazine', defaultAccent: '#ff2d95',
+    theme: { bg: '#09090b', fg: '#fafafa', muted: '#a1a1aa', card: '#131316', line: '#2b2b31', font: 'grotesk', radius: 0 } },
+  { id: 'magazine-ivory', name: 'Magazine Ivory', tagline: 'Classic ivory serif', category: 'Minimal', layout: 'magazine', defaultAccent: '#7c2d12',
+    theme: { bg: '#fffdf6', fg: '#231a0f', muted: '#857a65', card: '#f7f1de', line: '#e3dac0', font: 'serif', radius: 0 } },
+
+  /* ---------- brutal ---------- */
+  { id: 'brutal-mint', name: 'Brutal Mint', tagline: 'Mint and black', category: 'Bold', layout: 'brutal', defaultAccent: '#34d399',
+    theme: { bg: '#ecfdf5', fg: '#0b0b0b', muted: '#3f4a45', card: '#ffffff', line: '#0b0b0b', font: 'grotesk', radius: 0 } },
+  { id: 'brutal-lilac', name: 'Brutal Lilac', tagline: 'Purple blocks', category: 'Bold', layout: 'brutal', defaultAccent: '#a78bfa',
+    theme: { bg: '#f3eeff', fg: '#150b2e', muted: '#4a3f6b', card: '#ffffff', line: '#150b2e', font: 'grotesk', radius: 0 } },
+  { id: 'brutal-orange', name: 'Brutal Orange', tagline: 'Hot orange', category: 'Bold', layout: 'brutal', defaultAccent: '#fb923c',
+    theme: { bg: '#fff4e8', fg: '#1a0e05', muted: '#5c4630', card: '#ffffff', line: '#1a0e05', font: 'grotesk', radius: 0 } },
+  { id: 'brutal-dark', name: 'Brutal Night', tagline: 'Dark brutalism', category: 'Bold', layout: 'brutal', defaultAccent: '#a3e635',
+    theme: { bg: '#0c0c0c', fg: '#f5f5f5', muted: '#b0b0b0', card: '#161616', line: '#f5f5f5', font: 'grotesk', radius: 0 } },
+  { id: 'brutal-sky', name: 'Brutal Sky', tagline: 'Sky blue pop', category: 'Bold', layout: 'brutal', defaultAccent: '#38bdf8',
+    theme: { bg: '#eaf6ff', fg: '#04111c', muted: '#3d5568', card: '#ffffff', line: '#04111c', font: 'grotesk', radius: 0 } },
+  { id: 'brutal-pink', name: 'Brutal Bubblegum', tagline: 'Loud pink', category: 'Creative', layout: 'brutal', defaultAccent: '#f472b6',
+    theme: { bg: '#ffeaf4', fg: '#250616', muted: '#6e3a52', card: '#ffffff', line: '#250616', font: 'grotesk', radius: 0 } },
+  { id: 'brutal-paper', name: 'Brutal Newsprint', tagline: 'Typewriter on paper', category: 'Minimal', layout: 'brutal', defaultAccent: '#dc2626',
+    theme: { bg: '#f5f1e8', fg: '#151515', muted: '#55524a', card: '#fffdf7', line: '#151515', font: 'mono', radius: 0 } },
+  { id: 'brutal-lime', name: 'Brutal Lime', tagline: 'Acid lime', category: 'Bold', layout: 'brutal', defaultAccent: '#bef264',
+    theme: { bg: '#fbffe9', fg: '#0f1500', muted: '#46521f', card: '#ffffff', line: '#0f1500', font: 'grotesk', radius: 0 } },
+
+  /* ---------- topnav ---------- */
+  { id: 'topnav-ocean', name: 'Ocean Nav', tagline: 'Top nav, cyan', category: 'Professional', layout: 'topnav', defaultAccent: '#0891b2',
+    theme: { bg: '#f3fbfd', fg: '#0a2530', muted: '#58808c', card: '#e3f4f8', line: '#c3e4ec', font: 'sans', radius: 12 } },
+  { id: 'topnav-ember', name: 'Ember Nav', tagline: 'Dark top nav, orange', category: 'Developer', layout: 'topnav', defaultAccent: '#f97316',
+    theme: { bg: '#141010', fg: '#f8eee8', muted: '#aa9488', card: '#1c1614', line: '#332826', font: 'sans', radius: 12 } },
+  { id: 'topnav-rose', name: 'Rose Nav', tagline: 'Light with rose', category: 'Creative', layout: 'topnav', defaultAccent: '#e11d48',
+    theme: { bg: '#fff6f7', fg: '#3a0b17', muted: '#9a6573', card: '#ffe9ed', line: '#f9ccd5', font: 'rounded', radius: 16 } },
+  { id: 'topnav-forest', name: 'Forest Nav', tagline: 'Green top nav', category: 'Professional', layout: 'topnav', defaultAccent: '#15803d',
+    theme: { bg: '#f4faf5', fg: '#0e2417', muted: '#5b7e68', card: '#e5f3e8', line: '#c6e2cd', font: 'sans', radius: 10 } },
+  { id: 'topnav-indigo', name: 'Indigo Nav', tagline: 'Deep indigo, dark', category: 'Developer', layout: 'topnav', defaultAccent: '#818cf8',
+    theme: { bg: '#0c0f24', fg: '#eceeff', muted: '#8f95c4', card: '#131839', line: '#242c5c', font: 'sans', radius: 12 } },
+  { id: 'topnav-sand', name: 'Sand Nav', tagline: 'Warm minimal', category: 'Minimal', layout: 'topnav', defaultAccent: '#b45309',
+    theme: { bg: '#faf5ec', fg: '#2c2316', muted: '#86765a', card: '#f2e9d6', line: '#e1d4b6', font: 'serif', radius: 8 } },
+  { id: 'topnav-mono', name: 'Mono Nav', tagline: 'Black and white', category: 'Minimal', layout: 'topnav', defaultAccent: '#111111',
+    theme: { bg: '#ffffff', fg: '#0a0a0a', muted: '#737373', card: '#f5f5f5', line: '#e5e5e5', font: 'sans', radius: 6 } },
+  { id: 'topnav-aurora', name: 'Aurora Nav', tagline: 'Dark teal and violet', category: 'Creative', layout: 'topnav', defaultAccent: '#2dd4bf',
+    theme: { bg: '#081318', fg: '#e8fbf8', muted: '#7fb0ac', card: '#0e1f25', line: '#1b3840', font: 'sans', radius: 14 } },
+
+  /* ---------- cards ---------- */
+  { id: 'cards-sunset', name: 'Sunset Cards', tagline: 'Warm peach cards', category: 'Creative', layout: 'cards', defaultAccent: '#ea580c',
+    theme: { bg: '#fff4ec', fg: '#3a1706', muted: '#a0694a', card: '#ffffff', line: '#fbd6bd', font: 'rounded', radius: 18 } },
+  { id: 'cards-lavender', name: 'Lavender Cards', tagline: 'Soft purple cards', category: 'Creative', layout: 'cards', defaultAccent: '#7c3aed',
+    theme: { bg: '#f6f1ff', fg: '#2a1654', muted: '#7e6aa8', card: '#ffffff', line: '#e0d2fb', font: 'rounded', radius: 18 } },
+  { id: 'cards-mint', name: 'Mint Cards', tagline: 'Fresh green cards', category: 'Minimal', layout: 'cards', defaultAccent: '#059669',
+    theme: { bg: '#effcf6', fg: '#053524', muted: '#4f8a73', card: '#ffffff', line: '#c3ecd9', font: 'sans', radius: 16 } },
+  { id: 'cards-graphite', name: 'Graphite Cards', tagline: 'Dark grey, blue accent', category: 'Developer', layout: 'cards', defaultAccent: '#60a5fa',
+    theme: { bg: '#121316', fg: '#eceef2', muted: '#8c919c', card: '#1a1c21', line: '#2a2d34', font: 'sans', radius: 12 } },
+  { id: 'cards-gold', name: 'Gold Cards', tagline: 'Black and gold', category: 'Professional', layout: 'cards', defaultAccent: '#eab308',
+    theme: { bg: '#0e0c07', fg: '#f7f1dc', muted: '#a89d78', card: '#17140b', line: '#322b14', font: 'serif', radius: 10 } },
+  { id: 'cards-sky', name: 'Sky Cards', tagline: 'Light blue cards', category: 'Professional', layout: 'cards', defaultAccent: '#2563eb',
+    theme: { bg: '#eff6ff', fg: '#0b1f44', muted: '#5a7399', card: '#ffffff', line: '#cfe0fb', font: 'sans', radius: 14 } },
+  { id: 'cards-plum', name: 'Plum Cards', tagline: 'Dark plum, soft pink', category: 'Creative', layout: 'cards', defaultAccent: '#f0abfc',
+    theme: { bg: '#150a1a', fg: '#fbeefe', muted: '#b78fc2', card: '#1f1126', line: '#3a2145', font: 'rounded', radius: 16 } },
+  { id: 'cards-paper', name: 'Paper Cards', tagline: 'Cream and clay', category: 'Minimal', layout: 'cards', defaultAccent: '#9a3412',
+    theme: { bg: '#f8f2e7', fg: '#2a2012', muted: '#85775a', card: '#fffcf4', line: '#e6dbc2', font: 'serif', radius: 10 } },
+
+  /* ---------- centered ---------- */
+  { id: 'centered-ocean', name: 'Ocean Centered', tagline: 'Calm blue', category: 'Minimal', layout: 'centered', defaultAccent: '#0284c7',
+    theme: { bg: '#f4faff', fg: '#0b2233', muted: '#5b7b92', card: '#e6f3fc', line: '#cfe3f3', font: 'sans', radius: 12 } },
+  { id: 'centered-forest', name: 'Forest Centered', tagline: 'Dark green calm', category: 'Professional', layout: 'centered', defaultAccent: '#4ade80',
+    theme: { bg: '#0a1710', fg: '#e8f6ee', muted: '#82a690', card: '#10241a', line: '#1e3d2c', font: 'sans', radius: 12 } },
+  { id: 'centered-ember', name: 'Ember Centered', tagline: 'Dark and warm', category: 'Bold', layout: 'centered', defaultAccent: '#fb923c',
+    theme: { bg: '#150e0a', fg: '#fbeee4', muted: '#b3917b', card: '#1e1510', line: '#392619', font: 'sans', radius: 12 } },
+  { id: 'centered-mono', name: 'Mono Centered', tagline: 'Terminal minimal', category: 'Developer', layout: 'centered', defaultAccent: '#4ade80',
+    theme: { bg: '#0b0b0b', fg: '#dcdcdc', muted: '#8a8a8a', card: '#131313', line: '#262626', font: 'mono', radius: 8 } },
+  { id: 'centered-rose', name: 'Rose Centered', tagline: 'Soft rose', category: 'Creative', layout: 'centered', defaultAccent: '#e11d48',
+    theme: { bg: '#fff5f6', fg: '#41101c', muted: '#a0687a', card: '#ffe8ec', line: '#fbd0d9', font: 'rounded', radius: 16 } },
+  { id: 'centered-slate', name: 'Slate Centered', tagline: 'Cool grey', category: 'Professional', layout: 'centered', defaultAccent: '#2563eb',
+    theme: { bg: '#f1f5f9', fg: '#0f172a', muted: '#64748b', card: '#ffffff', line: '#dbe3ec', font: 'sans', radius: 10 } },
+  { id: 'centered-gold', name: 'Gold Centered', tagline: 'Cream and gold', category: 'Minimal', layout: 'centered', defaultAccent: '#a16207',
+    theme: { bg: '#fffaeb', fg: '#2d2208', muted: '#85763f', card: '#fdf2d0', line: '#efdfa6', font: 'serif', radius: 8 } },
+  { id: 'centered-violet', name: 'Violet Centered', tagline: 'Dark violet', category: 'Creative', layout: 'centered', defaultAccent: '#a78bfa',
+    theme: { bg: '#0e0919', fg: '#f0eafe', muted: '#9a8dc0', card: '#161027', line: '#2a2047', font: 'sans', radius: 14 } },
 ]

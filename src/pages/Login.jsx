@@ -54,6 +54,15 @@ export default function Login() {
             </button>
           </div>
         </label>
+        <div style={{ textAlign: 'right' }}>
+          <Link
+            to="/forgot-password"
+            state={{ email: form.email }}
+            style={{ fontSize: '.85rem', color: '#d4f55a', textDecoration: 'none' }}
+          >
+            Forgot password?
+          </Link>
+        </div>
         {error && <p className="auth-error" role="alert">{error}</p>}
         <button className="auth-submit" type="submit" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
       </form>

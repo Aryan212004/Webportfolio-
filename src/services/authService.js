@@ -86,6 +86,53 @@ export async function loginWithGoogle() {
   if (error) throw new Error(error.message)
 }
 
+// Sends the "reset your password" email. The link opens /reset-password with a short-lived session.
+export async function requestPasswordReset(email) {
+  if (!supabase) throw new Error(NOT_CONFIGURED)
+  const cleanEmail = (email || '').trim().toLowerCase()
+  if (!EMAIL_RE.test(cleanEmail)) throw new Error('Enter a valid email address.')
+  const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
+    redirectTo: appUrl('reset-password'),
+  })
+  if (error) {
+    if (/rate limit|too many/i.test(error.message)) {
+      throw new Error('Too many attempts. Please wait a few minutes and try again.')
+    }
+    throw new Error(error.message)
+  }
+}
+
+// Saves the new password for the user signed in through the reset link.
+export async function updatePassword({ password, confirm }) {
+  if (!supabase) throw new Error(NOT_CONFIGURED)
+  const pwError = validatePassword(password || '')
+  if (pwError) throw new Error(pwError)
+  if (password !== confirm) throw new Error('Passwords do not match.')
+  const { error } = await supabase.auth.updateUser({ password })
+  if (error) {
+    if (/different from the old|same as the old/i.test(error.message)) {
+      throw new Error('Choose a password you have not used before.')
+    }
+    if (/session|not authenticated|expired/i.test(error.message)) {
+      throw new Error('Your reset link has expired. Please request a new one.')
+    }
+    throw new Error(error.message)
+  }
+}
+
+export async function getCurrentSession() {
+  if (!supabase) return null
+  const { data } = await supabase.auth.getSession()
+  return data.session
+}
+
+// Listens to Supabase auth events (e.g. PASSWORD_RECOVERY). Returns a function that stops listening.
+export function onAuthEvent(callback) {
+  if (!supabase) return () => {}
+  const { data } = supabase.auth.onAuthStateChange((event, session) => callback(event, session))
+  return () => data.subscription.unsubscribe()
+}
+
 export async function logout() {
   if (supabase) await supabase.auth.signOut()
 }

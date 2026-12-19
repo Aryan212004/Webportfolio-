@@ -99,14 +99,14 @@ function Landing() {
           <div className="browser-frame">
             <div className="browser-bar">
               <div className="browser-dots"><i /><i /><i /></div>
-              <div className="browser-address"><Globe2 size={11} /> aryan.webportfolio.site</div>
+              <div className="browser-address"><Globe2 size={11} /> logan.webportfolio.site</div>
               <div className="browser-menu">•••</div>
             </div>
             <div className="portfolio-demo">
-              <div className="demo-nav"><b>AG.</b><span>ABOUT&nbsp;&nbsp;&nbsp; WORK&nbsp;&nbsp;&nbsp; CONTACT</span></div>
+              <div className="demo-nav"><b>LG.</b><span>ABOUT&nbsp;&nbsp;&nbsp; WORK&nbsp;&nbsp;&nbsp; CONTACT</span></div>
               <div className="demo-main">
                 <div className="demo-text">
-                  <div className="demo-label">HELLO, I'M ARYAN</div>
+                  <div className="demo-label">HELLO, I'M LOGAN</div>
                   <h2>Building digital<br /><em>experiences</em> that matter.</h2>
                   <p>Full-stack developer crafting thoughtful, useful and user-friendly digital products.</p>
                   <span className="demo-link">EXPLORE MY WORK <ArrowUpRight size={12} /></span>
