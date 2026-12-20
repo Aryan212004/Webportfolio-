@@ -34,6 +34,10 @@ export const USERNAME_RE = /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/
 // Limits on how many portfolios one account can create.
 export const FREE_PLAN_LIMITS = { portfolios: 3, published: 1 }
 
-// Display only. The real price lives in the Razorpay plan, the real trial length in the
+// Display only. The real prices live in your Razorpay plans, the real trial length in the
 // TRIAL_DAYS secret. Keep these in sync with them.
-export const PLAN = { priceInr: 49, trialDays: 3 }
+export const PLAN = { priceInr: 49, priceUsd: 2.5, trialDays: 3 }
+
+// Flip to true only after Razorpay approves international payments AND your checkout can
+// charge a USD plan. Until then the USD price is shown with a "being enabled" note.
+export const INTERNATIONAL_ENABLED = false

@@ -1,6 +1,8 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, FileText, LayoutTemplate, Globe2, Menu, Sparkles, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, FileText, LayoutTemplate, Globe2, Menu, Sparkles, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { INTERNATIONAL_ENABLED, PLAN } from '../config'
+import '../pricing.css'
 
 const templates = [
   { name: 'Developer Dark', type: 'For developers', style: 'dark', tag: 'Popular' },
@@ -65,6 +67,68 @@ function TemplatePreview({ style }) {
   )
 }
 
+// Visitors in India see rupees first, everyone else sees dollars. They can switch with the toggle.
+function defaultRegion() {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+    return tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta' ? 'IN' : 'INTL'
+  } catch {
+    return 'IN'
+  }
+}
+
+function PricingSection({ onStart }) {
+  const [region, setRegion] = useState(defaultRegion)
+  const india = region === 'IN'
+  const price = india ? `₹${PLAN.priceInr}` : `$${PLAN.priceUsd.toFixed(2)}`
+
+  return (
+    <section className="section container pricing-wrap" id="pricing">
+      <div className="section-heading">
+        <div className="section-kicker">SIMPLE PRICING</div>
+        <h2>One price. <span>No surprises.</span></h2>
+        <p>Build and edit for free. Pay only for each portfolio you publish, and cancel any time.</p>
+      </div>
+
+      <div className="pricing-toggle" role="tablist" aria-label="Currency">
+        <button type="button" role="tab" aria-selected={india} className={india ? 'on' : ''} onClick={() => setRegion('IN')}>₹ INR · India</button>
+        <button type="button" role="tab" aria-selected={!india} className={!india ? 'on' : ''} onClick={() => setRegion('INTL')}>$ USD · International</button>
+      </div>
+
+      <div className="pricing-card">
+        <span className="pricing-badge">{PLAN.trialDays}-DAY FREE TRIAL</span>
+        <div className="pricing-price"><b>{price}</b><span>/ month per portfolio</span></div>
+        <p className="pricing-sub">Try your first portfolio free for {PLAN.trialDays} days.</p>
+
+        {!india && !INTERNATIONAL_ENABLED && (
+          <p className="pricing-notice">
+            International card payments are being enabled. Subscribers in India can start today with UPI AutoPay or a card.
+          </p>
+        )}
+
+        <ul className="pricing-list">
+          <li><Check size={16} />Your own public portfolio link</li>
+          <li><Check size={16} />Import your resume from PDF or DOCX</li>
+          <li><Check size={16} />Every template, switch any time</li>
+          <li><Check size={16} />Edit and update whenever you like</li>
+          <li><Check size={16} />Drafts and previews are free</li>
+          <li><Check size={16} />Cancel from your dashboard, no questions</li>
+        </ul>
+
+        <button className="button button-primary button-large" onClick={onStart}>
+          Start free trial <ArrowRight size={17} />
+        </button>
+
+        <p className="pricing-fine">
+          {india
+            ? `You approve UPI AutoPay or a card when you publish. A ₹5 verification payment is refunded automatically, and your first ₹${PLAN.priceInr} is charged only after the trial. Cancel before it ends and you pay nothing.`
+            : 'Pay by international credit or debit card. Cancel before the trial ends and you pay nothing.'}
+        </p>
+      </div>
+    </section>
+  )
+}
+
 function Landing() {
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -84,6 +148,7 @@ function Landing() {
             <a href="#templates" onClick={() => setMenuOpen(false)}>Templates</a>
             <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
             <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
+            <a href="#pricing" onClick={() => setMenuOpen(false)}>Pricing</a>
           </nav>
           <div className="nav-actions">
             <button className="login-link" onClick={goToLogin}>Log in</button>
@@ -102,12 +167,12 @@ function Landing() {
             <button className="button button-primary button-large" onClick={() => document.querySelector('#templates')?.scrollIntoView({ behavior: 'smooth' })}>Explore templates <ArrowRight size={17} /></button>
             <a className="button button-secondary button-large" href="#how-it-works">See how it works <ArrowDown size={16} /></a>
           </div>
-          <p className="microcopy">No coding. No design skills. Just you and your work.</p>
+          <p className="microcopy">No coding. No design skills. Just you and your work. Try it free for {PLAN.trialDays} days.</p>
 
           <div className="browser-frame">
             <div className="browser-bar">
               <div className="browser-dots"><i /><i /><i /></div>
-              <div className="browser-address"><Globe2 size={11} /> logan.webportfolio.site</div>
+              <div className="browser-address"><Globe2 size={11} /> webportfolio.website/p/logan</div>
               <div className="browser-menu">•••</div>
             </div>
             <div className="portfolio-demo">
@@ -170,6 +235,8 @@ function Landing() {
             <article className="step"><span className="step-index">03 / PUBLISH</span><div className="step-line" /><h3>Share your portfolio</h3><p>Publish your website and share your personal link with the world.</p></article>
           </div>
         </section>
+
+        <PricingSection onStart={goToSignup} />
 
         <section className="container final-cta">
           <div className="cta-spark"><Sparkles size={18} /></div>
