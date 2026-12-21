@@ -4,6 +4,7 @@ import { Eye, EyeOff, MailCheck } from 'lucide-react'
 import AuthLayout from '../components/AuthLayout.jsx'
 import GoogleButton from '../components/GoogleButton.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
+import { trackSignUp } from '../analytics.js'
 
 export default function Signup() {
   const navigate = useNavigate()
@@ -25,6 +26,7 @@ export default function Signup() {
     setBusy(true)
     try {
       const result = await signUp(form)
+      trackSignUp()
       if (result.needsConfirmation) {
         setConfirmEmail(form.email.trim().toLowerCase())
         setBusy(false)

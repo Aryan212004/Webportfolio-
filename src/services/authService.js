@@ -1,5 +1,6 @@
 // Authentication through Supabase Auth. Passwords are hashed and sessions are managed by Supabase.
 import { supabase } from '../lib/supabase'
+import { trackSignUp } from '../analytics.js'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const NOT_CONFIGURED =
@@ -8,6 +9,26 @@ const NOT_CONFIGURED =
 // Full address of a page in this app, including the base path. BASE_URL is '/' in dev and on your
 // own domain, and '/Webportfolio-/' on the github.io address. It always ends with a slash.
 const appUrl = (path) => `${window.location.origin}${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+
+// Google sign-up leaves the page, so it is tracked when the user comes back.
+// A new account has a first sign-in time within a minute of its creation time.
+function trackNewGoogleUser(user) {
+  if (!user || user.app_metadata?.provider !== 'google') return
+  const gap = Math.abs(new Date(user.last_sign_in_at) - new Date(user.created_at))
+  if (!(gap < 60000)) return
+  const key = `signup_tracked_${user.id}`
+  try {
+    if (localStorage.getItem(key)) return
+    localStorage.setItem(key, '1')
+  } catch {
+    // Storage is blocked: still track the sign-up.
+  }
+  trackSignUp()
+}
+
+if (supabase) {
+  supabase.auth.onAuthStateChange((_event, session) => trackNewGoogleUser(session?.user))
+}
 
 export function mapUser(u) {
   if (!u) return null
