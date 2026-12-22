@@ -11,6 +11,7 @@ const KEY_ID = Deno.env.get('RAZORPAY_KEY_ID')!
 const KEY_SECRET = Deno.env.get('RAZORPAY_KEY_SECRET')!
 const PLAN_ID_INR = Deno.env.get('RAZORPAY_PLAN_ID')!
 const PLAN_ID_USD = Deno.env.get('RAZORPAY_PLAN_ID_USD') ?? ''
+const FORCE_CURRENCY = (Deno.env.get('FORCE_CURRENCY') ?? '').toUpperCase() // test only: set to USD, delete afterwards
 const TRIAL_DAYS = Number(Deno.env.get('TRIAL_DAYS') ?? '3')
 const ENTITLED = ['trialing', 'active', 'past_due']
 
@@ -24,7 +25,17 @@ const RESERVED = [
 
 // India pays in INR. Everyone else pays in USD (falls back to INR if no USD plan is set).
 function pickPlan(req: Request) {
-  const country = (req.headers.get('cf-ipcountry') ?? '').toUpperCase()
+  const country = (req.headers.get('cf-ipcountry') ?? req.headers.get('x-country') ?? '').toUpperCase()
+  console.log('plan-pick', {
+    country,
+    forced: FORCE_CURRENCY || null,
+    hasUsdPlan: !!PLAN_ID_USD,
+    headerNames: [...req.headers.keys()].filter((k) => k !== 'authorization' && k !== 'apikey'),
+  })
+
+  if (FORCE_CURRENCY === 'USD' && PLAN_ID_USD) return { planId: PLAN_ID_USD, currency: 'USD' }
+  if (FORCE_CURRENCY === 'INR') return { planId: PLAN_ID_INR, currency: 'INR' }
+
   const abroad = country !== '' && country !== 'IN'
   if (abroad && PLAN_ID_USD) return { planId: PLAN_ID_USD, currency: 'USD' }
   return { planId: PLAN_ID_INR, currency: 'INR' }
