@@ -9,7 +9,8 @@ const json = (body: unknown, status = 200) =>
 
 const KEY_ID = Deno.env.get('RAZORPAY_KEY_ID')!
 const KEY_SECRET = Deno.env.get('RAZORPAY_KEY_SECRET')!
-const PLAN_ID = Deno.env.get('RAZORPAY_PLAN_ID')!
+const PLAN_ID_INR = Deno.env.get('RAZORPAY_PLAN_ID')!
+const PLAN_ID_USD = Deno.env.get('RAZORPAY_PLAN_ID_USD') ?? ''
 const TRIAL_DAYS = Number(Deno.env.get('TRIAL_DAYS') ?? '3')
 const ENTITLED = ['trialing', 'active', 'past_due']
 
@@ -21,11 +22,19 @@ const RESERVED = [
   'about', 'pricing', 'templates', 'settings', 'account', 'preview', 'p',
 ]
 
+// India pays in INR. Everyone else pays in USD (falls back to INR if no USD plan is set).
+function pickPlan(req: Request) {
+  const country = (req.headers.get('cf-ipcountry') ?? '').toUpperCase()
+  const abroad = country !== '' && country !== 'IN'
+  if (abroad && PLAN_ID_USD) return { planId: PLAN_ID_USD, currency: 'USD' }
+  return { planId: PLAN_ID_INR, currency: 'INR' }
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
-    if (!KEY_ID || !KEY_SECRET || !PLAN_ID) {
-      console.error('Missing secrets', { KEY_ID: !!KEY_ID, KEY_SECRET: !!KEY_SECRET, PLAN_ID: !!PLAN_ID })
+    if (!KEY_ID || !KEY_SECRET || !PLAN_ID_INR) {
+      console.error('Missing secrets', { KEY_ID: !!KEY_ID, KEY_SECRET: !!KEY_SECRET, PLAN_ID: !!PLAN_ID_INR })
       return json({ error: 'Payments are not configured yet. Please try again later.' }, 500)
     }
 
@@ -63,12 +72,14 @@ Deno.serve(async (req) => {
       .eq('user_id', user.id).neq('status', 'created')
     const trial = (count ?? 0) === 0
 
+    const { planId, currency } = pickPlan(req)
+
     const body: Record<string, unknown> = {
-      plan_id: PLAN_ID,
+      plan_id: planId,
       total_count: 120,
       quantity: 1,
       customer_notify: 1,
-      notes: { portfolio_id: portfolioId, user_id: user.id },
+      notes: { portfolio_id: portfolioId, user_id: user.id, currency },
     }
     let trialEndsAt: string | null = null
     if (trial) {
@@ -98,7 +109,7 @@ Deno.serve(async (req) => {
     })
     if (error) return json({ error: error.message }, 500)
 
-    return json({ subscriptionId: rp.id, keyId: KEY_ID, trial, trialEndsAt })
+    return json({ subscriptionId: rp.id, keyId: KEY_ID, trial, trialEndsAt, currency })
   } catch (e) {
     console.error(e)
     return json({ error: 'Something went wrong. Please try again.' }, 500)
