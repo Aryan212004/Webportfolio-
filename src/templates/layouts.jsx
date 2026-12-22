@@ -303,9 +303,35 @@ function Brutal({ data }) {
   )
 }
 
+// Giant "Hi, I'm <first name>" headline with a portrait overlapping it.
+// Works best with a transparent-background (cut-out) profile photo.
+function Statement({ data }) {
+  const p = data.personal
+  const s = getSections(data)
+  const first = (p.name || '').trim().split(/\s+/)[0] || 'there'
+  return (
+    <>
+      <section className="gt-st-hero">
+        <header className="gt-st-nav"><SectionNav sections={s} /></header>
+        <h1 className="gt-st-title">Hi, I’m {first}</h1>
+        <Avatar data={data} />
+        <p className="gt-st-tag">{p.summary || p.title}</p>
+        <div className="gt-st-cta"><Socials data={data} /></div>
+      </section>
+      {s.map((k, i) => (
+        <div key={k} className={`gt-band${i % 2 ? ' alt' : ''}`}>
+          <div className="gt-wrap"><Sec k={k} data={data} /></div>
+        </div>
+      ))}
+      <div className="gt-wrap"><Foot p={p} /></div>
+    </>
+  )
+}
+
 const LAYOUTS = {
   centered: Centered, split: Split, cards: Cards, timeline: Timeline, magazine: Magazine,
   terminal: Terminal, bento: Bento, topnav: TopNav, glass: Glass, brutal: Brutal,
+  statement: Statement,
 }
 
 export default function GenericTemplate({ data, config }) {

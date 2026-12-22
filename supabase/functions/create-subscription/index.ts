@@ -11,7 +11,6 @@ const KEY_ID = Deno.env.get('RAZORPAY_KEY_ID')!
 const KEY_SECRET = Deno.env.get('RAZORPAY_KEY_SECRET')!
 const PLAN_ID_INR = Deno.env.get('RAZORPAY_PLAN_ID')!
 const PLAN_ID_USD = Deno.env.get('RAZORPAY_PLAN_ID_USD') ?? ''
-const FORCE_CURRENCY = (Deno.env.get('FORCE_CURRENCY') ?? '').toUpperCase() // test only: set to USD, delete afterwards
 const TRIAL_DAYS = Number(Deno.env.get('TRIAL_DAYS') ?? '3')
 const ENTITLED = ['trialing', 'active', 'past_due']
 
@@ -23,22 +22,18 @@ const RESERVED = [
   'about', 'pricing', 'templates', 'settings', 'account', 'preview', 'p',
 ]
 
-// India pays in INR. Everyone else pays in USD (falls back to INR if no USD plan is set).
+const razorpayAuth = () => 'Basic ' + btoa(`${KEY_ID}:${KEY_SECRET}`)
+
+// India (or unknown country) pays in INR. Everyone else pays in USD if a USD plan is set.
 function pickPlan(req: Request) {
-  const country = (req.headers.get('cf-ipcountry') ?? req.headers.get('x-country') ?? '').toUpperCase()
-  console.log('plan-pick', {
-    country,
-    forced: FORCE_CURRENCY || null,
-    hasUsdPlan: !!PLAN_ID_USD,
-    headerNames: [...req.headers.keys()].filter((k) => k !== 'authorization' && k !== 'apikey'),
-  })
-
-  if (FORCE_CURRENCY === 'USD' && PLAN_ID_USD) return { planId: PLAN_ID_USD, currency: 'USD' }
-  if (FORCE_CURRENCY === 'INR') return { planId: PLAN_ID_INR, currency: 'INR' }
-
+  const country = (req.headers.get('cf-ipcountry') ?? '').toUpperCase()
   const abroad = country !== '' && country !== 'IN'
-  if (abroad && PLAN_ID_USD) return { planId: PLAN_ID_USD, currency: 'USD' }
-  return { planId: PLAN_ID_INR, currency: 'INR' }
+  const plan = abroad && PLAN_ID_USD
+    ? { planId: PLAN_ID_USD, currency: 'USD' }
+    : { planId: PLAN_ID_INR, currency: 'INR' }
+
+  console.log('plan-pick', { country, currency: plan.currency, planId: plan.planId })
+  return plan
 }
 
 Deno.serve(async (req) => {
@@ -85,6 +80,16 @@ Deno.serve(async (req) => {
 
     const { planId, currency } = pickPlan(req)
 
+    // Make sure the plan ID really is in the currency we expect.
+    const planRes = await fetch(`https://api.razorpay.com/v1/plans/${planId}`, {
+      headers: { Authorization: razorpayAuth() },
+    })
+    const plan = await planRes.json()
+    if (!planRes.ok || plan?.item?.currency !== currency) {
+      console.error('Plan check failed', { planId, expected: currency, got: plan?.item?.currency, error: plan?.error })
+      return json({ error: 'Payments are not configured correctly. Please try again later.' }, 500)
+    }
+
     const body: Record<string, unknown> = {
       plan_id: planId,
       total_count: 120,
@@ -101,7 +106,7 @@ Deno.serve(async (req) => {
 
     const res = await fetch('https://api.razorpay.com/v1/subscriptions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Basic ' + btoa(`${KEY_ID}:${KEY_SECRET}`) },
+      headers: { 'Content-Type': 'application/json', Authorization: razorpayAuth() },
       body: JSON.stringify(body),
     })
     const rp = await res.json()
